@@ -1,5 +1,5 @@
 info:
-  name: Buscar por marca
+  name: Buscar motos por marca
   type: http
   seq: 5
 
