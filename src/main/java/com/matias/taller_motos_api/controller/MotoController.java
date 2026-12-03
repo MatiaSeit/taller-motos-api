@@ -2,6 +2,7 @@ package com.matias.taller_motos_api.controller;
 
 import com.matias.taller_motos_api.model.Moto;
 import com.matias.taller_motos_api.service.MotoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +37,7 @@ public class MotoController {
     }
 
     @PostMapping
-    public ResponseEntity<Moto> crear(@RequestBody Moto moto) {
+    public ResponseEntity<Moto> crear(@Valid @RequestBody Moto moto) {
         Moto motoCreada = motoService.crear(moto);
         if (motoCreada == null) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
@@ -53,7 +54,7 @@ public class MotoController {
     }
 
     @PutMapping("/{matricula}")
-    public ResponseEntity<Moto> actualizar(@PathVariable String matricula, @RequestBody Moto moto) {
+    public ResponseEntity<Moto> actualizar(@PathVariable String matricula, @Valid @RequestBody Moto moto) {
         Moto actualizada = motoService.actualizar(matricula, moto);
         if (actualizada == null) {
             return ResponseEntity.notFound().build();
