@@ -2,13 +2,18 @@ package com.matias.taller_motos_api.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Moto {
     @Id
+    @NotBlank
     private String matricula;
+    @NotBlank
     private String marca;
     private String modelo;
+    @Min(1900)
     private int anio;
     private int cilindrada;
     private String color;
